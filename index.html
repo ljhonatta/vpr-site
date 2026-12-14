@@ -181,36 +181,16 @@ button{cursor:pointer}
 .sug a b{font-weight:600}
 .sug a>span:last-child{font-family:var(--disp);font-size:20px;letter-spacing:.02em;color:var(--acc-2);white-space:nowrap}
 .sug a small{display:block;color:var(--mut-2);font-size:12px}
-.hgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center;text-align:left}
-.hero .hl h1{font-size:clamp(44px,5.4vw,88px);margin:24px 0 24px;max-width:none}
-.hero .hl .lead{margin:0;text-align:left;max-width:560px}
-.hero .hl .ask{margin:36px 0 0;max-width:640px}
-.hero .hl .ask .hint{text-align:left;padding-left:26px}
-.dor{position:relative;padding:26px 24px 22px;border-radius:26px;border:1px solid rgba(125,151,255,.22);background:radial-gradient(500px 260px at 100% 0%,rgba(47,91,255,.22),transparent 65%),rgba(4,6,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 50px 120px rgba(0,0,0,.6)}
-.dor-h{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 12px 14px;border-bottom:1px solid var(--line);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut-2)}
-.dor-h span:last-child{color:var(--acc-2)}
-.dr{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;text-align:left;padding:14px 12px;border-radius:14px;border-bottom:1px solid var(--line);transition:background .4s;cursor:pointer}
-.dr:last-of-type{border-bottom:0}
-.dr i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10px;margin-right:9px;flex:none;vertical-align:1px}
-.dr .dp{font-size:14px;line-height:1.35;color:#8d93a3;transition:color .4s}
-.dr .dp i{background:rgba(255,92,92,.12);color:#ff7a7a}
-.dr .ds{font-size:14px;line-height:1.35;color:#80869a;transition:color .4s}
-.dr .ds i{background:rgba(125,151,255,.12);color:var(--acc-2)}
-.dr.on,.dr:hover{background:linear-gradient(90deg,rgba(255,80,80,.06),rgba(47,91,255,.2))}
-.dr.on .dp,.dr:hover .dp{color:#c9ced9;text-decoration:line-through;text-decoration-color:rgba(255,122,122,.7)}
-.dr.on .ds,.dr:hover .ds{color:#fff;font-weight:600}
-.dr.on .ds i,.dr:hover .ds i{background:var(--acc);color:#fff;box-shadow:0 0 14px var(--acc)}
-.dr::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc-2));transform:scaleX(0);transform-origin:left}
-.dr.on::after{animation:drbar 3.2s linear forwards}
-@keyframes drbar{to{transform:scaleX(1)}}
-.dor-f{margin-top:16px;padding:16px 12px 2px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
-.dor-f b{color:#fff;font-weight:600}
-.dor-f a{display:inline-block;margin-top:6px;color:var(--acc-2);font-weight:600;font-size:13.5px}
-.dor-f a:hover{color:#fff}
+.hgrid{display:block;text-align:center}
+.hero .hl h1{font-size:clamp(44px,6.2vw,100px);margin:24px auto 24px;max-width:1100px}
+.hero .hl .lead{margin:0 auto;text-align:center;max-width:640px}
+.hero .hl .ask{margin:46px auto 0;max-width:720px}
+.hero .hl .ask .hint{text-align:center;padding-left:0}
+.hint a{color:var(--acc-2);font-weight:600;margin-left:6px;white-space:nowrap}.hint a:hover{color:#fff}
 .plan-more{display:block;padding:0 24px 16px;font-size:13.5px;font-weight:600;color:var(--acc-2)}
 .plan-more:hover{color:#fff}
-.ask-q{font-size:15px;color:var(--mut);margin:0 0 14px 4px}
-.ask-q b{color:#fff;font-weight:600}
+.ask-q{font:400 clamp(26px,3vw,40px)/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em;color:#fff;text-align:center;margin:0}
+.ask-s{text-align:center;color:var(--mut);font-size:15px;margin:10px 0 18px}
 .ask .plan{position:relative;top:auto!important;margin-top:14px;padding:0!important;overflow:hidden;animation:planIn .45s cubic-bezier(.2,.8,.2,1);border-color:rgba(125,151,255,.3)!important;background:linear-gradient(180deg,#070b1a,#03050b)!important}
 @keyframes planIn{from{opacity:0;transform:translateY(-10px)}}
 .ask .plan.open~.hint{display:none}
@@ -485,11 +465,7 @@ footer{padding:70px 0 36px}
 
 /* responsivo */
 @media (max-width:1060px){
-  .hgrid{grid-template-columns:1fr;gap:0}
-  .hl{display:contents}
-  .hl .rot{order:1;justify-self:start}.hl h1{order:2}.hl .lead{order:3}
-  .dor{order:4;margin-top:30px}
-  .hero .hl .ask{order:5;margin-top:30px;max-width:none}
+  .hero .hl .ask{margin-top:34px;max-width:none}
   .links,.nav .shiny{display:none}
   .burger{display:grid}
   .mmenu.open{display:grid;position:fixed;top:92px;left:12px;right:12px;z-index:89;padding:12px;border-radius:18px;background:rgba(0,0,0,.96);border:1px solid var(--line);gap:2px}
@@ -513,10 +489,6 @@ footer{padding:70px 0 36px}
 }
 @media (max-width:640px){
   .hero .hl .ask .hint{padding-left:0;text-align:center}
-  .dor{padding:20px 14px 16px;border-radius:22px}
-  .dr,.dor-h{gap:12px;padding-left:8px;padding-right:8px}
-  .dr .dp,.dr .ds{font-size:13px}
-  .dr i{display:none}
   .plan-h{padding:18px 18px 14px}
   .plan-h h3{font-size:25px}
   .plan-s{padding:4px 4px}
@@ -524,10 +496,9 @@ footer{padding:70px 0 36px}
   .plan-s .n{display:none}
   .plan-f{padding:14px 16px}
   .plan-f .btn{width:100%}
-  .ask-q{font-size:14px;margin-left:2px}
+  .ask-q{font-size:26px}.ask-s{font-size:14px;margin-bottom:14px}
   .hero .hl h1{margin:18px 0 16px}
   .hero .hl .lead{font-size:15px}
-  .dor-f{font-size:13.5px}
   .sec{padding:90px 0}
   .hero{padding-top:120px}
   .ask form{height:60px;padding-left:18px}
@@ -609,32 +580,23 @@ footer{padding:70px 0 36px}
         <p class="lead rv">Empresário não precisa entender de marketing. Precisa de cliente chegando. A VPR resolve o digital da sua empresa, do Google ao WhatsApp, e você volta a cuidar do que sabe fazer.</p>
 
         <div class="ask rv" id="ask">
-          <p class="ask-q"><b>Qual o gargalo da sua empresa hoje?</b> Conte do seu jeito. A gente indica a solução.</p>
+          <h2 class="ask-q">Qual o gargalo da sua empresa hoje?</h2>
+          <p class="ask-s">Escreve do seu jeito. A gente mostra a solução.</p>
           <form id="askForm" autocomplete="off">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 20h5"/></svg>
             <label class="field">
               <span class="sr">Qual o gargalo da sua empresa hoje?</span>
               <input id="askInput" type="text" aria-controls="sug" enterkeyhint="go">
-              <span class="ghost" aria-hidden="true"><em id="typed">quero fazer uma promoção de fim de ano</em><i class="car"></i></span>
+              <span class="ghost" aria-hidden="true"><em id="typed">ninguém acha minha empresa no Google</em><i class="car"></i></span>
             </label>
             <button class="btn solid" type="submit"><span class="t">Ver solução</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </form>
           <div class="sug plan" id="sug" role="region" aria-live="polite"></div>
-          <p class="hint">Ex.: “meu WhatsApp não toca”, “ninguém me acha no Google”, “vou abrir minha loja”.</p>
+          <p class="hint">Ex.: “meu WhatsApp não toca”, “vou abrir minha loja”. <a href="/solucoes/">Ver todas as soluções →</a></p>
         </div>
       </div>
 
-      <aside class="dor rv" id="dor" aria-label="Problemas que a VPR resolve">
-        <div class="dor-h"><span>Hoje na sua empresa</span><span>Com a VPR</span></div>
-          <button class="dr on" data-p="ninguém acha minha empresa no google" type="button"><span class="dp"><i>✕</i>Ninguém acha sua empresa no Google</span><span class="ds"><i>✓</i>Você aparece no mapa quando o cliente procura</span></button>
-          <button class="dr" data-p="paguei anúncio e o whatsapp não toca" type="button"><span class="dp"><i>✕</i>Paga anúncio e o WhatsApp não toca</span><span class="ds"><i>✓</i>Anúncio na sua região e contato chegando todo dia</span></button>
-          <button class="dr" data-p="meu instagram está parado" type="button"><span class="dp"><i>✕</i>Instagram parado, com cara de amador</span><span class="ds"><i>✓</i>Perfil que passa confiança antes do primeiro oi</span></button>
-          <button class="dr" data-p="demoro pra responder os clientes no whatsapp" type="button"><span class="dp"><i>✕</i>Cliente desiste porque você demorou pra responder</span><span class="ds"><i>✓</i>IA responde em segundos, 24h, e agenda sozinha</span></button>
-          <button class="dr" data-p="minha marca parece amadora" type="button"><span class="dp"><i>✕</i>Logo improvisado que faz parecer pequeno</span><span class="ds"><i>✓</i>Marca com cara de empresa grande</span></button>
-          <button class="dr" data-p="tudo em planilha e caderno, preciso organizar" type="button"><span class="dp"><i>✕</i>Tudo em planilha, caderno e na cabeça</span><span class="ds"><i>✓</i>Sistema que organiza cliente, pedido e equipe</span></button>
-        <p class="dor-f">Ninguém compra marketing. <b>Compra cliente, tempo e tranquilidade.</b> <a href="/solucoes/">Ver todos os gargalos que resolvemos →</a></p>
-      </aside>
     </div>
   </div>
 
@@ -1052,13 +1014,13 @@ footer{padding:70px 0 36px}
       d:"<b>Produto bom parado não paga conta.</b> Falta gente certa chegando todo dia, e uma página que transforma curiosidade em conversa.", s:["trafego","landing","gmn","ia"], f:"Começamos com um diagnóstico gratuito da sua região." },
     { id:"atend", t:"Não perder cliente no atendimento", k:"responder resposta respondo demoro demora atendimento atender mensagem mensagens madrugada noite lead leads perco perdendo sumiu sumiram agendar agendamento",
       d:"<b>Cliente que espera resposta compra do concorrente.</b> Cada minuto sem resposta é venda indo embora, principalmente fora do horário.", s:["ia","funil","sistema"], f:"O agente passa pra você quando o cliente está pronto pra fechar." },
-    { id:"abrir", t:"Abrir a empresa já com cara de grande", k:"abrir abrindo abri inaugurar inauguracao comecar comecando zero nova novo negocio loja empresa nome marca",
+    { id:"abrir", t:"Abrir a empresa já com cara de grande", k:"abrir abrindo abri inaugurar inauguracao comecar comecando zero nova novo negocio loja empresa nome",
       d:"<b>Primeira impressão não tem segunda chance.</b> Quem abre com marca, Google e Instagram prontos já começa disputando cliente.", s:["logo","cartao","gmn","social","trafego"], f:"Montamos o kit de abertura na ordem certa." },
     { id:"insta", t:"Instagram que gera cliente", k:"instagram insta parado parada redes sociais social posts postar post seguidores engajamento perfil stories reels conteudo feed",
       d:"<b>O cliente olha seu Instagram antes de chamar.</b> Perfil parado ou bagunçado passa a impressão de empresa fechada.", s:["social","flyer","trafego"], f:"Conteúdo bom + anúncio certo é o que traz mensagem." },
     { id:"org", t:"Organizar a empresa", k:"planilha planilhas caderno organizar organizacao bagunca controle controlar estoque pedido pedidos gestao equipe funcionarios app aplicativo sistema processo agenda",
       d:"<b>O que está na cabeça não escala.</b> Planilha e caderno travam o crescimento e fazem você perder pedido, cliente e tempo.", s:["sistema","ia"], f:"Levantamos seu processo antes de desenhar o sistema." },
-    { id:"marca", t:"Marca com cara de empresa grande", k:"amador amadora feio feia logo logotipo identidade visual reformular renovar rebranding aparencia profissional imagem cartao folder",
+    { id:"marca", t:"Marca com cara de empresa grande", k:"marca parece amador amadora feio feia logo logotipo identidade visual reformular renovar rebranding aparencia profissional imagem cartao folder",
       d:"<b>O cliente julga sua empresa em segundos.</b> Marca improvisada faz até um ótimo serviço parecer barato.", s:["logo","cartao","folder","site"], f:"Depois da marca, tudo fica mais fácil de vender." },
     { id:"site", t:"Site que traz cliente", k:"site sites pagina paginas loja online catalogo virtual internet dominio landing",
       d:"<b>Sem site, quem pesquisa encontra o concorrente.</b> Um site rápido e pronto pro Google trabalha por você 24h.", s:["site","gmn","trafego"], f:"Se for uma oferta só, a landing page resolve mais barato." }
@@ -1091,7 +1053,7 @@ footer{padding:70px 0 36px}
     lastPlan = { r, ids, q };
     const msg = `Olá! Vim pelo site da VPR.\nMeu gargalo hoje: ${q}\nO site indicou: ${ids.map(id => P[id][0]).join(", ")}.\nQuero conversar sobre esse plano.`;
     sug.innerHTML = `<button class="plan-x" type="button" aria-label="Fechar">✕</button>
-      <div class="plan-h"><span class="mono">Diagnóstico VPR · ${esc(r.t)}</span><h3>A solução pro seu gargalo</h3><p>${r.d}</p></div>
+      <div class="plan-h"><span class="mono">Diagnóstico VPR · ${esc(r.t)}</span><h3>Aqui está a sua solução</h3><p>${r.d}</p></div>
       <ol class="plan-s">${ids.map((id, i) => { const [n, d, p] = P[id]; return `<li><span class="n">0${i + 1}</span><div><h4>${n}</h4><p>${d}</p></div><span class="pr${p ? "" : " sm"}">${p ? "<small>tabela</small>" + p : "<small>valor</small>Sob medida"}</span></li>`; }).join("")}</ol>
       <a class="plan-more" href="/solucoes/${SOL[r.id]}/">Entenda o plano completo →</a>
       <div class="plan-f"><span>${total ? `Itens tabelados: <b>${brl(total)}</b>` : "Plano personalizado"}${hasSob ? " + parte sob medida, com diagnóstico gratuito." : "."} ${r.f}</span>
@@ -1106,25 +1068,17 @@ footer{padding:70px 0 36px}
   form.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches && document.activeElement !== input) input.focus({ preventScroll: true }); });
   form.addEventListener("click", e => { if (e.target.closest("button")) return; input.focus(); });
   input.addEventListener("keydown", e => { if (e.key === "Escape") { sug.classList.remove("open"); input.blur(); } });
-  document.addEventListener("click", e => { if (!ask.contains(e.target) && !e.target.closest("#dor")) sug.classList.remove("open"); });
+  document.addEventListener("click", e => { if (!ask.contains(e.target)) sug.classList.remove("open"); });
   form.addEventListener("submit", e => {
     e.preventDefault();
     if (!input.value.trim()) { input.value = typed.textContent; ask.classList.add("typing"); }
     clearTimeout(rt); render(); input.blur();
     setTimeout(() => scrollTo({ top: ask.getBoundingClientRect().top + scrollY - (innerWidth < 1061 ? 20 : 110), behavior: "smooth" }), 60);
   });
-  // painel de dores: alterna sozinho e, ao clicar, joga o problema na barra
-  const drs = [...document.querySelectorAll("#dor .dr")]; let di = 0, dt;
-  const setDr = i => { drs.forEach(d => d.classList.remove("on")); void drs[i].offsetWidth; drs[i].classList.add("on"); di = i; };
-  const cycle = () => { clearInterval(dt); dt = setInterval(() => setDr((di + 1) % drs.length), 3200); };
-  drs.forEach((d, i) => { d.addEventListener("mouseenter", () => { clearInterval(dt); setDr(i); }); d.addEventListener("mouseleave", cycle);
-    d.addEventListener("click", () => { input.value = d.dataset.p; ask.classList.add("typing"); render();
-      scrollTo({ top: ask.getBoundingClientRect().top + scrollY - (innerWidth < 1061 ? 20 : 110), behavior: "smooth" }); }); });
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) cycle();
   document.querySelectorAll(".item[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const k = a.dataset.go; go(k === "sob" ? { el: sob } : search(k)[0]); }));
 
   // texto que fica passando na barra
-  const words = ["quero fazer uma promoção de fim de ano", "ninguém acha minha empresa no Google", "meu WhatsApp não toca", "demoro pra responder os clientes", "vou abrir minha loja", "meu Instagram está parado", "tudo em planilha e caderno"];
+  const words = ["ninguém acha minha empresa no Google", "pago anúncio e o WhatsApp não toca", "quero fazer uma promoção de fim de ano", "meu Instagram está parado", "o cliente desiste porque demoro pra responder", "minha marca parece amadora", "vou abrir minha empresa", "tudo em planilha e caderno"];
   const typed = document.getElementById("typed");
   if (!reduce) { let w = 0, c = words[0].length, del = true;
     (function tick() { const word = words[w]; c += del ? -1 : 1; typed.textContent = word.slice(0, c); let t = del ? 32 : 65;
