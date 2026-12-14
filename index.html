@@ -181,6 +181,30 @@ button{cursor:pointer}
 .sug a b{font-weight:600}
 .sug a>span:last-child{font-family:var(--disp);font-size:20px;letter-spacing:.02em;color:var(--acc-2);white-space:nowrap}
 .sug a small{display:block;color:var(--mut-2);font-size:12px}
+.hgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center;text-align:left}
+.hero .hl h1{font-size:clamp(44px,5.4vw,88px);margin:24px 0 24px;max-width:none}
+.hero .hl .lead{margin:0;text-align:left;max-width:560px}
+.hero .hl .ask{margin:36px 0 0;max-width:640px}
+.hero .hl .ask .hint{text-align:left;padding-left:26px}
+.dor{position:relative;padding:26px 24px 22px;border-radius:26px;border:1px solid rgba(125,151,255,.22);background:radial-gradient(500px 260px at 100% 0%,rgba(47,91,255,.22),transparent 65%),rgba(4,6,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 50px 120px rgba(0,0,0,.6)}
+.dor-h{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 12px 14px;border-bottom:1px solid var(--line);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut-2)}
+.dor-h span:last-child{color:var(--acc-2)}
+.dr{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;text-align:left;padding:14px 12px;border-radius:14px;border-bottom:1px solid var(--line);transition:background .4s;cursor:pointer}
+.dr:last-of-type{border-bottom:0}
+.dr i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10px;margin-right:9px;flex:none;vertical-align:1px}
+.dr .dp{font-size:14px;line-height:1.35;color:#8d93a3;transition:color .4s}
+.dr .dp i{background:rgba(255,92,92,.12);color:#ff7a7a}
+.dr .ds{font-size:14px;line-height:1.35;color:#80869a;transition:color .4s}
+.dr .ds i{background:rgba(125,151,255,.12);color:var(--acc-2)}
+.dr.on,.dr:hover{background:linear-gradient(90deg,rgba(255,80,80,.06),rgba(47,91,255,.2))}
+.dr.on .dp,.dr:hover .dp{color:#c9ced9;text-decoration:line-through;text-decoration-color:rgba(255,122,122,.7)}
+.dr.on .ds,.dr:hover .ds{color:#fff;font-weight:600}
+.dr.on .ds i,.dr:hover .ds i{background:var(--acc);color:#fff;box-shadow:0 0 14px var(--acc)}
+.dr::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc-2));transform:scaleX(0);transform-origin:left}
+.dr.on::after{animation:drbar 3.2s linear forwards}
+@keyframes drbar{to{transform:scaleX(1)}}
+.dor-f{margin-top:16px;padding:16px 12px 2px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+.dor-f b{color:#fff;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
 .chips button{font-size:13px;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:#b5bacb;transition:.25s}
 .chips button:hover{border-color:var(--acc-2);color:#fff}
@@ -431,6 +455,11 @@ footer{padding:70px 0 36px}
 
 /* responsivo */
 @media (max-width:1060px){
+  .hgrid{grid-template-columns:1fr;gap:0}
+  .hl{display:contents}
+  .hl .rot{order:1;justify-self:start}.hl h1{order:2}.hl .lead{order:3}
+  .dor{order:4;margin-top:30px}
+  .hero .hl .ask{order:5;margin-top:30px;max-width:none}
   .links,.nav .shiny{display:none}
   .burger{display:grid}
   .mmenu.open{display:grid;position:fixed;top:92px;left:12px;right:12px;z-index:89;padding:12px;border-radius:18px;background:rgba(0,0,0,.96);border:1px solid var(--line);gap:2px}
@@ -453,6 +482,14 @@ footer{padding:70px 0 36px}
   .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
+  .hero .hl .ask .hint{padding-left:0;text-align:center}
+  .dor{padding:20px 14px 16px;border-radius:22px}
+  .dr,.dor-h{gap:12px;padding-left:8px;padding-right:8px}
+  .dr .dp,.dr .ds{font-size:13px}
+  .dr i{display:none}
+  .hero .hl h1{margin:18px 0 16px}
+  .hero .hl .lead{font-size:15px}
+  .dor-f{font-size:13.5px}
   .sec{padding:90px 0}
   .hero{padding-top:120px}
   .ask form{height:60px;padding-left:18px}
@@ -527,32 +564,38 @@ footer{padding:70px 0 36px}
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="orbe"></div>
   <div class="wrap">
-    <span class="rot rv">Rondonópolis · Cuiabá · MT</span>
-    <h1 class="disp rv">Seu cliente pesquisou.<span class="l2">Achou <span class="out">o concorrente.</span></span></h1>
-    <p class="lead rv">A VPR cuida de tudo que é digital na sua empresa: Google, site, sistemas, anúncios e IA no atendimento. Preço na mesa, entrega rápida, gente de verdade do outro lado.</p>
+    <div class="hgrid">
+      <div class="hl">
+        <span class="rot rv">Rondonópolis · Cuiabá · MT</span>
+        <h1 class="disp rv">Você trabalha muito.<span class="l2">O cliente <span class="out">não te encontra.</span></span></h1>
+        <p class="lead rv">Empresário não precisa entender de marketing. Precisa de cliente chegando. A VPR resolve o digital da sua empresa, do Google ao WhatsApp, e você volta a cuidar do que sabe fazer.</p>
 
-    <div class="ask rv" id="ask">
-      <form id="askForm" autocomplete="off">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <label class="field">
-          <span class="sr">O que sua empresa precisa?</span>
-          <input id="askInput" type="text" aria-autocomplete="list" aria-controls="sug">
-          <span class="ghost" aria-hidden="true">Quero<em id="typed">aparecer no Google</em><i class="car"></i></span>
-        </label>
-        <button class="btn solid" type="submit"><span class="t">Ver preço</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </form>
-      <div class="sug" id="sug" role="listbox"></div>
-      <p class="hint">Toque na barra e escreva o que você precisa. Ex.: logo, site, sistema, Google.</p>
-    </div>
-    <div class="chips rv" id="chips">
-      <button data-q="google">Google Meu Negócio</button>
-      <button data-q="logo">Logo</button>
-      <button data-q="flyer">Flyer</button>
-      <button data-q="site">Site</button>
-      <button data-q="sistema">Sistema / app</button>
-      <button data-q="agente ia">Agente de IA</button>
-      <button data-q="tráfego">Tráfego pago</button>
+        <div class="ask rv" id="ask">
+          <form id="askForm" autocomplete="off">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="field">
+              <span class="sr">O que sua empresa precisa?</span>
+              <input id="askInput" type="text" aria-autocomplete="list" aria-controls="sug">
+              <span class="ghost" aria-hidden="true">Quero<em id="typed">aparecer no Google</em><i class="car"></i></span>
+            </label>
+            <button class="btn solid" type="submit"><span class="t">Ver preço</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
+          <div class="sug" id="sug" role="listbox"></div>
+          <p class="hint">Toque na barra e escreva o que você precisa. Ex.: logo, site, sistema, Google.</p>
+        </div>
+      </div>
+
+      <aside class="dor rv" id="dor" aria-label="Problemas que a VPR resolve">
+        <div class="dor-h"><span>Hoje na sua empresa</span><span>Com a VPR</span></div>
+          <button class="dr on" data-q="google" type="button"><span class="dp"><i>✕</i>Ninguém acha sua empresa no Google</span><span class="ds"><i>✓</i>Você aparece no mapa quando o cliente procura</span></button>
+          <button class="dr" data-q="sob" type="button"><span class="dp"><i>✕</i>Paga anúncio e o WhatsApp não toca</span><span class="ds"><i>✓</i>Anúncio na sua região e contato chegando todo dia</span></button>
+          <button class="dr" data-q="sob" type="button"><span class="dp"><i>✕</i>Instagram parado, com cara de amador</span><span class="ds"><i>✓</i>Perfil que passa confiança antes do primeiro oi</span></button>
+          <button class="dr" data-q="sob" type="button"><span class="dp"><i>✕</i>Cliente desiste porque você demorou pra responder</span><span class="ds"><i>✓</i>IA responde em segundos, 24h, e agenda sozinha</span></button>
+          <button class="dr" data-q="logo" type="button"><span class="dp"><i>✕</i>Logo improvisado que faz parecer pequeno</span><span class="ds"><i>✓</i>Marca com cara de empresa grande</span></button>
+          <button class="dr" data-q="sistema" type="button"><span class="dp"><i>✕</i>Tudo em planilha, caderno e na cabeça</span><span class="ds"><i>✓</i>Sistema que organiza cliente, pedido e equipe</span></button>
+        <p class="dor-f">Ninguém compra marketing. <b>Compra cliente, tempo e tranquilidade.</b></p>
+      </aside>
     </div>
   </div>
 
@@ -973,6 +1016,13 @@ footer{padding:70px 0 36px}
     if (r.length) go(r[sel >= 0 && sel < r.length ? sel : 0]);
     else window.open(waLink("Olá! Vim pelo site da VPR. Preciso de: " + input.value), "_blank", "noopener");
   });
+  // painel de dores: alterna sozinho e leva pro preço ao clicar
+  const drs = [...document.querySelectorAll("#dor .dr")]; let di = 0, dt;
+  const setDr = i => { drs.forEach(d => d.classList.remove("on")); void drs[i].offsetWidth; drs[i].classList.add("on"); di = i; };
+  const cycle = () => { clearInterval(dt); dt = setInterval(() => setDr((di + 1) % drs.length), 3200); };
+  drs.forEach((d, i) => { d.addEventListener("mouseenter", () => { clearInterval(dt); setDr(i); }); d.addEventListener("mouseleave", cycle);
+    d.addEventListener("click", () => { const q = d.dataset.q; go(q === "sob" ? { el: sob } : search(q)[0]); }); });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) cycle();
   document.querySelectorAll("#chips button").forEach(b => b.onclick = () => { input.value = b.dataset.q; ask.classList.add("typing"); input.focus(); render(); });
   document.querySelectorAll(".item[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const k = a.dataset.go; go(k === "sob" ? { el: sob } : search(k)[0]); }));
 
