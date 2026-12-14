@@ -155,7 +155,7 @@ button{cursor:pointer}
 #stars{position:absolute;inset:0;width:100%;height:100%}
 .orbe{position:absolute;left:50%;top:-42%;width:min(1000px,120vw);height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--acc),var(--navy) 60%,transparent);filter:blur(90px);opacity:.75;mix-blend-mode:screen;pointer-events:none;animation:respira 8s ease-in-out infinite}
 @keyframes respira{50%{opacity:.5;transform:translateX(-50%) scale(1.08)}}
-.hero .wrap{position:relative;z-index:2;text-align:center}
+.hero .wrap{position:relative;z-index:6;text-align:center}
 .hero h1{font-size:clamp(46px,7.6vw,116px);margin:26px auto 26px;max-width:1240px}
 .hero h1 .l2{display:block}
 .hero .lead{margin:0 auto;text-align:center;max-width:600px}
@@ -168,7 +168,7 @@ button{cursor:pointer}
 .ask .field{position:relative;flex:1;height:100%;display:flex;align-items:center;min-width:0}
 .ask input{width:100%;height:100%;font-size:17px;color:#fff;outline:none;caret-color:var(--acc-2)}
 .ask .ghost{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;font-size:17px;color:#cfd5e4;white-space:nowrap;overflow:hidden}
-.ask .ghost em{font-style:normal;color:var(--acc-2);margin-left:5px}
+.ask .ghost em{font-style:normal;color:var(--acc-2)}
 .ask .ghost .car{width:2px;height:20px;background:var(--acc-2);margin-left:2px;animation:blink 1s steps(2) infinite}
 .ask.typing .ghost{display:none}
 @keyframes blink{50%{opacity:0}}
@@ -205,6 +205,36 @@ button{cursor:pointer}
 @keyframes drbar{to{transform:scaleX(1)}}
 .dor-f{margin-top:16px;padding:16px 12px 2px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
 .dor-f b{color:#fff;font-weight:600}
+.dor-f a{display:inline-block;margin-top:6px;color:var(--acc-2);font-weight:600;font-size:13.5px}
+.dor-f a:hover{color:#fff}
+.plan-more{display:block;padding:0 24px 16px;font-size:13.5px;font-weight:600;color:var(--acc-2)}
+.plan-more:hover{color:#fff}
+.ask-q{font-size:15px;color:var(--mut);margin:0 0 14px 4px}
+.ask-q b{color:#fff;font-weight:600}
+.ask .plan{position:relative;top:auto!important;margin-top:14px;padding:0!important;overflow:hidden;animation:planIn .45s cubic-bezier(.2,.8,.2,1);border-color:rgba(125,151,255,.3)!important;background:linear-gradient(180deg,#070b1a,#03050b)!important}
+@keyframes planIn{from{opacity:0;transform:translateY(-10px)}}
+.ask .plan.open~.hint{display:none}
+.plan-h{padding:22px 24px 18px;border-bottom:1px solid var(--line);background:radial-gradient(420px 180px at 100% 0%,rgba(47,91,255,.28),transparent 70%)}
+.plan-h .mono{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc-2)}
+.plan-h h3{font:400 30px/1 var(--disp);text-transform:uppercase;margin:10px 0 10px}
+.plan-h p{font-size:14.5px;color:#c4c9d6;line-height:1.5}
+.plan-h p b{color:#ff8a8a;font-weight:600}
+.plan-s{list-style:none;padding:8px 12px}
+.plan-s li{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:start;padding:14px 12px;border-bottom:1px solid var(--line)}
+.plan-s li:last-child{border-bottom:0}
+.plan-s .n{font:500 12px var(--mono);color:var(--acc-2);padding-top:3px}
+.plan-s h4{font-size:15.5px;font-weight:600;color:#fff;margin-bottom:3px}
+.plan-s p{font-size:13.5px;color:var(--mut);line-height:1.45}
+.plan-s .pr{font:400 19px/1 var(--disp);color:#fff;white-space:nowrap;text-align:right;padding-top:2px}
+.plan-s .pr small{display:block;font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut-2);margin-bottom:4px}
+.plan-s .pr.sm{color:var(--acc-2);font-size:15px}
+.plan-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px 18px;border-top:1px solid var(--line);background:rgba(3,5,11,.96)}
+.plan-f span{font-size:13px;color:var(--mut);max-width:330px}
+.plan-f span b{color:#fff}
+.plan-f .btn{height:48px;padding:0 20px;font-size:14px}
+.plan-f .btn svg{width:18px;height:18px}
+.plan-x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--mut);font-size:16px;z-index:2}
+.plan-x:hover{background:#fff;color:#000}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
 .chips button{font-size:13px;padding:8px 15px;border-radius:8px;border:1px solid var(--line);color:#b5bacb;transition:.25s}
 .chips button:hover{border-color:var(--acc-2);color:#fff}
@@ -427,7 +457,7 @@ button{cursor:pointer}
 .contato b{font-size:16px;font-weight:600;overflow-wrap:anywhere}
 
 footer{padding:70px 0 36px}
-.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:36px}
 .foot .logo img{height:42px}
 .foot p{color:var(--mut-2);font-size:14px;margin-top:20px;max-width:340px}
 .foot h5{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut-2);margin-bottom:16px}
@@ -487,6 +517,14 @@ footer{padding:70px 0 36px}
   .dr,.dor-h{gap:12px;padding-left:8px;padding-right:8px}
   .dr .dp,.dr .ds{font-size:13px}
   .dr i{display:none}
+  .plan-h{padding:18px 18px 14px}
+  .plan-h h3{font-size:25px}
+  .plan-s{padding:4px 4px}
+  .plan-s li{grid-template-columns:1fr auto;gap:4px 12px}
+  .plan-s .n{display:none}
+  .plan-f{padding:14px 16px}
+  .plan-f .btn{width:100%}
+  .ask-q{font-size:14px;margin-left:2px}
   .hero .hl h1{margin:18px 0 16px}
   .hero .hl .lead{font-size:15px}
   .dor-f{font-size:13.5px}
@@ -544,7 +582,7 @@ footer{padding:70px 0 36px}
       <a href="#servicos">Serviços</a>
       <a href="#cases">Cases</a>
       <a href="#precos">Preços</a>
-      <a href="#cidades">Onde atendemos</a>
+      <a href="/solucoes/">Soluções</a><a href="#cidades">Onde atendemos</a>
       <a href="#faq">Dúvidas</a>
     </nav>
     <a class="btn shiny" href="#contato">Diagnóstico gratuito
@@ -553,7 +591,7 @@ footer{padding:70px 0 36px}
   </div>
 </header>
 <nav class="mmenu" aria-label="Menu móvel">
-  <a href="#servicos">Serviços</a><a href="#cases">Cases</a><a href="#precos">Preços</a><a href="#cidades">Onde atendemos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a>
+  <a href="#servicos">Serviços</a><a href="#cases">Cases</a><a href="#precos">Preços</a><a href="/solucoes/">Soluções</a><a href="#cidades">Onde atendemos</a><a href="#faq">Dúvidas</a><a href="#contato">Contato</a>
 </nav>
 
 <main id="topo">
@@ -571,30 +609,31 @@ footer{padding:70px 0 36px}
         <p class="lead rv">Empresário não precisa entender de marketing. Precisa de cliente chegando. A VPR resolve o digital da sua empresa, do Google ao WhatsApp, e você volta a cuidar do que sabe fazer.</p>
 
         <div class="ask rv" id="ask">
+          <p class="ask-q"><b>Qual o gargalo da sua empresa hoje?</b> Conte do seu jeito. A gente indica a solução.</p>
           <form id="askForm" autocomplete="off">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 20h5"/></svg>
             <label class="field">
-              <span class="sr">O que sua empresa precisa?</span>
-              <input id="askInput" type="text" aria-autocomplete="list" aria-controls="sug">
-              <span class="ghost" aria-hidden="true">Quero<em id="typed">aparecer no Google</em><i class="car"></i></span>
+              <span class="sr">Qual o gargalo da sua empresa hoje?</span>
+              <input id="askInput" type="text" aria-controls="sug" enterkeyhint="go">
+              <span class="ghost" aria-hidden="true"><em id="typed">quero fazer uma promoção de fim de ano</em><i class="car"></i></span>
             </label>
-            <button class="btn solid" type="submit"><span class="t">Ver preço</span>
+            <button class="btn solid" type="submit"><span class="t">Ver solução</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </form>
-          <div class="sug" id="sug" role="listbox"></div>
-          <p class="hint">Toque na barra e escreva o que você precisa. Ex.: logo, site, sistema, Google.</p>
+          <div class="sug plan" id="sug" role="region" aria-live="polite"></div>
+          <p class="hint">Ex.: “meu WhatsApp não toca”, “ninguém me acha no Google”, “vou abrir minha loja”.</p>
         </div>
       </div>
 
       <aside class="dor rv" id="dor" aria-label="Problemas que a VPR resolve">
         <div class="dor-h"><span>Hoje na sua empresa</span><span>Com a VPR</span></div>
-          <button class="dr on" data-q="google" type="button"><span class="dp"><i>✕</i>Ninguém acha sua empresa no Google</span><span class="ds"><i>✓</i>Você aparece no mapa quando o cliente procura</span></button>
-          <button class="dr" data-q="sob" type="button"><span class="dp"><i>✕</i>Paga anúncio e o WhatsApp não toca</span><span class="ds"><i>✓</i>Anúncio na sua região e contato chegando todo dia</span></button>
-          <button class="dr" data-q="sob" type="button"><span class="dp"><i>✕</i>Instagram parado, com cara de amador</span><span class="ds"><i>✓</i>Perfil que passa confiança antes do primeiro oi</span></button>
-          <button class="dr" data-q="sob" type="button"><span class="dp"><i>✕</i>Cliente desiste porque você demorou pra responder</span><span class="ds"><i>✓</i>IA responde em segundos, 24h, e agenda sozinha</span></button>
-          <button class="dr" data-q="logo" type="button"><span class="dp"><i>✕</i>Logo improvisado que faz parecer pequeno</span><span class="ds"><i>✓</i>Marca com cara de empresa grande</span></button>
-          <button class="dr" data-q="sistema" type="button"><span class="dp"><i>✕</i>Tudo em planilha, caderno e na cabeça</span><span class="ds"><i>✓</i>Sistema que organiza cliente, pedido e equipe</span></button>
-        <p class="dor-f">Ninguém compra marketing. <b>Compra cliente, tempo e tranquilidade.</b></p>
+          <button class="dr on" data-p="ninguém acha minha empresa no google" type="button"><span class="dp"><i>✕</i>Ninguém acha sua empresa no Google</span><span class="ds"><i>✓</i>Você aparece no mapa quando o cliente procura</span></button>
+          <button class="dr" data-p="paguei anúncio e o whatsapp não toca" type="button"><span class="dp"><i>✕</i>Paga anúncio e o WhatsApp não toca</span><span class="ds"><i>✓</i>Anúncio na sua região e contato chegando todo dia</span></button>
+          <button class="dr" data-p="meu instagram está parado" type="button"><span class="dp"><i>✕</i>Instagram parado, com cara de amador</span><span class="ds"><i>✓</i>Perfil que passa confiança antes do primeiro oi</span></button>
+          <button class="dr" data-p="demoro pra responder os clientes no whatsapp" type="button"><span class="dp"><i>✕</i>Cliente desiste porque você demorou pra responder</span><span class="ds"><i>✓</i>IA responde em segundos, 24h, e agenda sozinha</span></button>
+          <button class="dr" data-p="minha marca parece amadora" type="button"><span class="dp"><i>✕</i>Logo improvisado que faz parecer pequeno</span><span class="ds"><i>✓</i>Marca com cara de empresa grande</span></button>
+          <button class="dr" data-p="tudo em planilha e caderno, preciso organizar" type="button"><span class="dp"><i>✕</i>Tudo em planilha, caderno e na cabeça</span><span class="ds"><i>✓</i>Sistema que organiza cliente, pedido e equipe</span></button>
+        <p class="dor-f">Ninguém compra marketing. <b>Compra cliente, tempo e tranquilidade.</b> <a href="/solucoes/">Ver todos os gargalos que resolvemos →</a></p>
       </aside>
     </div>
   </div>
@@ -900,6 +939,7 @@ footer{padding:70px 0 36px}
         <p>Agência de marketing digital em Rondonópolis e Cuiabá. Tudo que é digital na sua empresa, num lugar só.</p></div>
       <div><h5>Rondonópolis</h5><ul><li><a href="/rondonopolis/google-meu-negocio/">Google Meu Negócio</a></li><li><a href="/rondonopolis/criacao-de-logo/">Logo</a></li><li><a href="/rondonopolis/flyer-folder-cartao/">Flyer e cartão</a></li><li><a href="/rondonopolis/criacao-de-sites/">Sites</a></li><li><a href="/rondonopolis/sistemas-web/">Sistemas</a></li><li><a href="/rondonopolis/">Todos os serviços</a></li></ul></div>
       <div><h5>Cuiabá</h5><ul><li><a href="/cuiaba/google-meu-negocio/">Google Meu Negócio</a></li><li><a href="/cuiaba/criacao-de-logo/">Logo</a></li><li><a href="/cuiaba/flyer-folder-cartao/">Flyer e cartão</a></li><li><a href="/cuiaba/criacao-de-sites/">Sites</a></li><li><a href="/cuiaba/sistemas-web/">Sistemas</a></li><li><a href="/cuiaba/">Todos os serviços</a></li></ul></div>
+      <div><h5>Soluções</h5><ul><li><a href="/solucoes/promocao-de-fim-de-ano/">Promoção de fim de ano</a></li><li><a href="/solucoes/aparecer-no-google/">Aparecer no Google</a></li><li><a href="/solucoes/vender-mais-pelo-whatsapp/">Vender mais pelo WhatsApp</a></li><li><a href="/solucoes/atendimento-whatsapp-24h/">Atendimento 24h com IA</a></li><li><a href="/solucoes/sistema-para-organizar-empresa/">Organizar a empresa</a></li><li><a href="/solucoes/">Todos os gargalos</a></li></ul></div>
       <div><h5>Contato</h5><ul><li><a class="wa" data-msg="Olá! Vim pelo site da VPR.">WhatsApp</a></li><li><a href="https://instagram.com/vprmkt" target="_blank" rel="noopener">Instagram</a></li><li><a href="mailto:contato@visionprimemt.com">E-mail</a></li><li><a href="https://roonbusiness.com.br" target="_blank" rel="noopener">ROON Business</a></li></ul></div>
     </div>
     <div class="seo">
@@ -981,53 +1021,110 @@ footer{padding:70px 0 36px}
   };
 
   const ask = document.getElementById("ask"), form = document.getElementById("askForm"), input = document.getElementById("askInput"), sug = document.getElementById("sug");
-  let sel = -1, results = [];
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const go = c => {
-    sug.classList.remove("open"); input.blur();
+    sug.classList.remove("open");
     const el = c ? c.el : null;
     (el || document.getElementById("precos")).scrollIntoView({ behavior: "smooth", block: el ? "center" : "start" });
     if (el) { el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
   };
-  const render = () => {
-    results = search(input.value).slice(0, 5); sel = -1;
-    if (!input.value.trim()) { sug.classList.remove("open"); return; }
-    sug.innerHTML = results.length
-      ? results.map((c, i) => `<a href="#precos" data-i="${i}" role="option"><span><b>${c.name}</b><small>${c.unit}</small></span><span>${c.price}</span></a>`).join("")
-      : `<a href="${waLink("Olá! Vim pelo site da VPR. Preciso de: " + input.value)}" target="_blank" rel="noopener"><span><b>Não achou na tabela?</b><small>Mande "${esc(input.value)}" no WhatsApp</small></span><span>Falar →</span></a>`;
-    sug.classList.add("open");
-    sug.querySelectorAll("a[data-i]").forEach(a => a.addEventListener("mousedown", e => { e.preventDefault(); go(results[+a.dataset.i]); }));
+  // ===== diagnóstico: a pessoa conta o gargalo e o site monta o plano =====
+  const P = { gmn:["Google Meu Negócio","Perfil criado e otimizado pra aparecer no mapa da sua cidade.","R$ 397"],
+    logo:["Logo e identidade","Marca original, com paleta e versões pra tudo.","R$ 600"],
+    flyer:["Flyer da campanha","Arte pro feed, status e impressão, com a oferta em destaque.","R$ 80"],
+    stories:["Artes extras (stories e status)","Variações da campanha pra postar todo dia.","R$ 80"],
+    cartao:["Cartão de visita","Frente e verso, pronto pra gráfica.","R$ 120"],
+    folder:["Folder","Catálogo de produtos ou serviços em 2 ou 3 dobras.","R$ 250"],
+    landing:["Landing page","Página da oferta com botão de WhatsApp e mapa.","R$ 1.197"],
+    site:["Site institucional","Até 5 páginas, rápido e pronto pro Google.","R$ 2.497"],
+    sistema:["Sistema / web app","Painel, agendamento, pedidos e equipe num lugar só.","R$ 4.997"],
+    trafego:["Campanha de tráfego pago","Anúncios no Instagram, Facebook e Google pra gente da sua região chamar no WhatsApp.",null],
+    social:["Social media","Planejamento, posts e stories com cara de empresa grande.",null],
+    ia:["Agente de IA no WhatsApp","Responde em segundos, 24h, qualifica e agenda sozinho.",null],
+    funil:["Funil de vendas","Do anúncio até o fechamento, sem lead perdido no caminho.",null] };
+  const PRICE = { gmn:397, logo:600, flyer:80, stories:80, cartao:120, folder:250, landing:1197, site:2497, sistema:4997 };
+  const RX = [
+    { id:"promo", t:"Promoção que vende de verdade", k:"promocao promo promocoes oferta ofertas desconto descontos liquidacao queima natal fim final ano dezembro black friday datas dia maes pais namorados pascoa lancamento lancar campanha", 
+      d:"<b>Promoção sem divulgação é segredo.</b> Pra vender, a oferta precisa chegar em quem está perto e com vontade de comprar, várias vezes, até o último dia.", s:["flyer","stories","trafego","ia"], f:"Quanto antes a campanha entra no ar, mais dias ela vende." },
+    { id:"google", t:"Aparecer no Google", k:"google ninguem acha acham encontra encontram aparecer apareco mapa maps pesquisa pesquisam busca procura procuram perto localizar",
+      d:"<b>Quem não aparece no Google não existe pro cliente.</b> A busca “perto de mim” mostra o mapa antes de tudo, e quem está lá leva o cliente.", s:["gmn","landing","trafego"], f:"O Google Meu Negócio costuma ser o primeiro passo mais barato." },
+    { id:"vendas", t:"Fazer o WhatsApp tocar", k:"vender vendas venda vendendo cliente clientes movimento fraco caiu cairam whatsapp toca tocando faturamento faturar lucro crescer pouco",
+      d:"<b>Produto bom parado não paga conta.</b> Falta gente certa chegando todo dia, e uma página que transforma curiosidade em conversa.", s:["trafego","landing","gmn","ia"], f:"Começamos com um diagnóstico gratuito da sua região." },
+    { id:"atend", t:"Não perder cliente no atendimento", k:"responder resposta respondo demoro demora atendimento atender mensagem mensagens madrugada noite lead leads perco perdendo sumiu sumiram agendar agendamento",
+      d:"<b>Cliente que espera resposta compra do concorrente.</b> Cada minuto sem resposta é venda indo embora, principalmente fora do horário.", s:["ia","funil","sistema"], f:"O agente passa pra você quando o cliente está pronto pra fechar." },
+    { id:"abrir", t:"Abrir a empresa já com cara de grande", k:"abrir abrindo abri inaugurar inauguracao comecar comecando zero nova novo negocio loja empresa nome marca",
+      d:"<b>Primeira impressão não tem segunda chance.</b> Quem abre com marca, Google e Instagram prontos já começa disputando cliente.", s:["logo","cartao","gmn","social","trafego"], f:"Montamos o kit de abertura na ordem certa." },
+    { id:"insta", t:"Instagram que gera cliente", k:"instagram insta parado parada redes sociais social posts postar post seguidores engajamento perfil stories reels conteudo feed",
+      d:"<b>O cliente olha seu Instagram antes de chamar.</b> Perfil parado ou bagunçado passa a impressão de empresa fechada.", s:["social","flyer","trafego"], f:"Conteúdo bom + anúncio certo é o que traz mensagem." },
+    { id:"org", t:"Organizar a empresa", k:"planilha planilhas caderno organizar organizacao bagunca controle controlar estoque pedido pedidos gestao equipe funcionarios app aplicativo sistema processo agenda",
+      d:"<b>O que está na cabeça não escala.</b> Planilha e caderno travam o crescimento e fazem você perder pedido, cliente e tempo.", s:["sistema","ia"], f:"Levantamos seu processo antes de desenhar o sistema." },
+    { id:"marca", t:"Marca com cara de empresa grande", k:"amador amadora feio feia logo logotipo identidade visual reformular renovar rebranding aparencia profissional imagem cartao folder",
+      d:"<b>O cliente julga sua empresa em segundos.</b> Marca improvisada faz até um ótimo serviço parecer barato.", s:["logo","cartao","folder","site"], f:"Depois da marca, tudo fica mais fácil de vender." },
+    { id:"site", t:"Site que traz cliente", k:"site sites pagina paginas loja online catalogo virtual internet dominio landing",
+      d:"<b>Sem site, quem pesquisa encontra o concorrente.</b> Um site rápido e pronto pro Google trabalha por você 24h.", s:["site","gmn","trafego"], f:"Se for uma oferta só, a landing page resolve mais barato." }
+  ];
+  const SOL = {"promo": "promocao-de-fim-de-ano", "google": "aparecer-no-google", "vendas": "vender-mais-pelo-whatsapp", "atend": "atendimento-whatsapp-24h", "abrir": "marketing-para-abrir-empresa", "insta": "instagram-para-empresa", "org": "sistema-para-organizar-empresa", "marca": "marca-profissional", "site": "site-que-traz-clientes"};
+  RX.forEach(r => r.keys = r.k.split(" "));
+  const diag = q => {
+    const w = norm(q).split(/[^a-z0-9]+/).filter(x => x.length > 2 && !stop.has(x));
+    if (!w.length) return null;
+    const sc = RX.map(r => ({ r, s: w.reduce((n, x) => n + (r.keys.includes(x) ? 2 : r.keys.some(k => k.length > 3 && (k.startsWith(x) || x.startsWith(k.slice(0, 5)))) ? 1 : 0), 0) }))
+      .filter(o => o.s > 0).sort((a, b) => b.s - a.s);
+    return sc.length ? sc : null;
   };
-  input.addEventListener("input", () => { ask.classList.toggle("typing", !!input.value); render(); });
-  input.addEventListener("focus", () => { form.classList.add("focus"); ask.classList.add("typing"); if (input.value) render(); });
-  input.addEventListener("blur", () => { form.classList.remove("focus"); if (!input.value) ask.classList.remove("typing"); setTimeout(() => sug.classList.remove("open"), 150); });
-  // passou o mouse ou tocou na barra: já pode digitar
+  const brl = n => "R$ " + n.toLocaleString("pt-BR");
+  let lastPlan = null;
+  const waIco = document.querySelector(".wa-f svg").outerHTML;
+  const place = () => { sug.style.top = (form.offsetTop + form.offsetHeight + 10) + "px"; };
+  const render = () => {
+    const q = input.value.trim();
+    if (!q) { sug.classList.remove("open"); return; }
+    const sc = diag(q);
+    if (!sc) {
+      sug.innerHTML = `<div class="plan-h"><span class="mono">Diagnóstico VPR</span><h3>Conta mais um pouco</h3><p>Não identificamos o gargalo só com isso. Escreva o que está acontecendo (ex.: “quero fazer uma promoção”, “ninguém me acha no Google”) ou mande direto pra gente analisar.</p></div>
+        <div class="plan-f"><span>Diagnóstico <b>gratuito</b> e sem compromisso.</span><a class="btn wa-btn" href="${waLink("Olá! Vim pelo site da VPR. O gargalo da minha empresa hoje: " + q)}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>`;
+      place(); sug.classList.add("open"); lastPlan = null; return;
+    }
+    const r = sc[0].r, extra = sc[1] && sc[1].s >= sc[0].s - 1 ? sc[1].r : null;
+    const ids = [...new Set([...r.s, ...(extra ? extra.s.slice(0, 1) : [])])];
+    const total = ids.reduce((n, id) => n + (PRICE[id] || 0), 0), hasSob = ids.some(id => !PRICE[id]);
+    lastPlan = { r, ids, q };
+    const msg = `Olá! Vim pelo site da VPR.\nMeu gargalo hoje: ${q}\nO site indicou: ${ids.map(id => P[id][0]).join(", ")}.\nQuero conversar sobre esse plano.`;
+    sug.innerHTML = `<button class="plan-x" type="button" aria-label="Fechar">✕</button>
+      <div class="plan-h"><span class="mono">Diagnóstico VPR · ${esc(r.t)}</span><h3>A solução pro seu gargalo</h3><p>${r.d}</p></div>
+      <ol class="plan-s">${ids.map((id, i) => { const [n, d, p] = P[id]; return `<li><span class="n">0${i + 1}</span><div><h4>${n}</h4><p>${d}</p></div><span class="pr${p ? "" : " sm"}">${p ? "<small>tabela</small>" + p : "<small>valor</small>Sob medida"}</span></li>`; }).join("")}</ol>
+      <a class="plan-more" href="/solucoes/${SOL[r.id]}/">Entenda o plano completo →</a>
+      <div class="plan-f"><span>${total ? `Itens tabelados: <b>${brl(total)}</b>` : "Plano personalizado"}${hasSob ? " + parte sob medida, com diagnóstico gratuito." : "."} ${r.f}</span>
+        <a class="btn wa-btn" href="${waLink(msg)}" target="_blank" rel="noopener">${waIco}Quero esse plano</a></div>`;
+    place(); sug.classList.add("open");
+    sug.querySelector(".plan-x").onclick = () => { sug.classList.remove("open"); };
+  };
+  let rt;
+  input.addEventListener("input", () => { ask.classList.toggle("typing", !!input.value); clearTimeout(rt); rt = setTimeout(render, 350); });
+  input.addEventListener("focus", () => { form.classList.add("focus"); ask.classList.add("typing"); });
+  input.addEventListener("blur", () => { form.classList.remove("focus"); if (!input.value) ask.classList.remove("typing"); });
   form.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches && document.activeElement !== input) input.focus({ preventScroll: true }); });
   form.addEventListener("click", e => { if (e.target.closest("button")) return; input.focus(); });
-  input.addEventListener("keydown", e => {
-    const items = sug.querySelectorAll("a");
-    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && items.length) { e.preventDefault(); sel = Math.max(0, Math.min(items.length - 1, sel + (e.key === "ArrowDown" ? 1 : -1))); items.forEach((a, i) => a.classList.toggle("sel", i === sel)); }
-    if (e.key === "Escape") { sug.classList.remove("open"); input.blur(); }
-  });
+  input.addEventListener("keydown", e => { if (e.key === "Escape") { sug.classList.remove("open"); input.blur(); } });
+  document.addEventListener("click", e => { if (!ask.contains(e.target) && !e.target.closest("#dor")) sug.classList.remove("open"); });
   form.addEventListener("submit", e => {
     e.preventDefault();
-    if (!input.value.trim()) { go(null); return; }
-    const r = search(input.value);
-    if (r.length) go(r[sel >= 0 && sel < r.length ? sel : 0]);
-    else window.open(waLink("Olá! Vim pelo site da VPR. Preciso de: " + input.value), "_blank", "noopener");
+    if (!input.value.trim()) { input.value = typed.textContent; ask.classList.add("typing"); }
+    clearTimeout(rt); render(); input.blur();
+    setTimeout(() => scrollTo({ top: ask.getBoundingClientRect().top + scrollY - (innerWidth < 1061 ? 20 : 110), behavior: "smooth" }), 60);
   });
-  // painel de dores: alterna sozinho e leva pro preço ao clicar
+  // painel de dores: alterna sozinho e, ao clicar, joga o problema na barra
   const drs = [...document.querySelectorAll("#dor .dr")]; let di = 0, dt;
   const setDr = i => { drs.forEach(d => d.classList.remove("on")); void drs[i].offsetWidth; drs[i].classList.add("on"); di = i; };
   const cycle = () => { clearInterval(dt); dt = setInterval(() => setDr((di + 1) % drs.length), 3200); };
   drs.forEach((d, i) => { d.addEventListener("mouseenter", () => { clearInterval(dt); setDr(i); }); d.addEventListener("mouseleave", cycle);
-    d.addEventListener("click", () => { const q = d.dataset.q; go(q === "sob" ? { el: sob } : search(q)[0]); }); });
+    d.addEventListener("click", () => { input.value = d.dataset.p; ask.classList.add("typing"); render();
+      scrollTo({ top: ask.getBoundingClientRect().top + scrollY - (innerWidth < 1061 ? 20 : 110), behavior: "smooth" }); }); });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) cycle();
-  document.querySelectorAll("#chips button").forEach(b => b.onclick = () => { input.value = b.dataset.q; ask.classList.add("typing"); input.focus(); render(); });
   document.querySelectorAll(".item[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const k = a.dataset.go; go(k === "sob" ? { el: sob } : search(k)[0]); }));
 
   // texto que fica passando na barra
-  const words = ["aparecer no Google", "um logo de verdade", "um site profissional", "um sistema para minha empresa", "mais clientes no WhatsApp", "um atendente de IA", "um flyer pra amanhã"];
+  const words = ["quero fazer uma promoção de fim de ano", "ninguém acha minha empresa no Google", "meu WhatsApp não toca", "demoro pra responder os clientes", "vou abrir minha loja", "meu Instagram está parado", "tudo em planilha e caderno"];
   const typed = document.getElementById("typed");
   if (!reduce) { let w = 0, c = words[0].length, del = true;
     (function tick() { const word = words[w]; c += del ? -1 : 1; typed.textContent = word.slice(0, c); let t = del ? 32 : 65;
