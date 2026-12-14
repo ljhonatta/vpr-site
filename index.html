@@ -346,7 +346,9 @@ button{cursor:pointer}
 .dep q{font-size:19px;line-height:1.5;color:#e4e7ee;flex:1;quotes:none}
 .dep q::before{content:"“";display:block;font:400 70px/.6 var(--disp);color:var(--acc);margin-bottom:10px}
 .dep .who{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--line)}
-.dep .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 20px var(--disp);background:var(--acc)}
+.dep .mk{width:64px;height:64px;border-radius:16px;overflow:hidden;flex:none;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 26px rgba(47,91,255,.18)}
+.dep .mk img{filter:none;width:100%;height:100%;object-fit:cover}
+.dep .mk.pad img{width:86%;height:86%;object-fit:contain}
 .dep b{display:block}
 .dep small{color:var(--mut);font-size:13px}
 
@@ -746,9 +748,9 @@ footer{padding:70px 0 36px}
     <span class="rot rv">Quem já contratou</span>
     <h2 class="disp h2 rv">Palavra <span class="out">de cliente.</span></h2>
     <div class="deps">
-      <figure class="dep rv"><q>Projeto completo de branding e presença digital. Nossa loja agora reflete a qualidade das nossas peças.</q><figcaption class="who"><span class="av">M</span><span><b>MNP Joias</b><small>Joalheria</small></span></figcaption></figure>
-      <figure class="dep rv"><q>Sistema completo de gestão e identidade visual. Organizou todo nosso processo comercial.</q><figcaption class="who"><span class="av">C</span><span><b>Conter Fix Distribuidora</b><small>Distribuição de parafusos</small></span></figcaption></figure>
-      <figure class="dep rv"><q>Logo profissional que transmite qualidade e tradição. Clientes reconhecem a marca de longe.</q><figcaption class="who"><span class="av">P</span><span><b>Padaria Pão Salvador</b><small>Setor alimentício</small></span></figcaption></figure>
+      <figure class="dep rv"><q>Projeto completo de branding e presença digital. Nossa loja agora reflete a qualidade das nossas peças.</q><figcaption class="who"><span class="mk"><img src="img/clientes/mnp-joias.svg" alt="Logo MNP Joias" width="64" height="64" loading="lazy"></span><span><b>MNP Joias</b><small>Joalheria</small></span></figcaption></figure>
+      <figure class="dep rv"><q>Sistema completo de gestão e identidade visual. Organizou todo nosso processo comercial.</q><figcaption class="who"><span class="mk pad"><img src="img/clientes/conterfix.png" alt="Logo ConterFix Distribuidora" width="64" height="64" loading="lazy"></span><span><b>Conter Fix Distribuidora</b><small>Distribuição de parafusos</small></span></figcaption></figure>
+      <figure class="dep rv"><q>Logo profissional que transmite qualidade e tradição. Clientes reconhecem a marca de longe.</q><figcaption class="who"><span class="mk"><img src="img/clientes/pao-salvador.svg" alt="Logo Padaria Pão Salvador" width="64" height="64" loading="lazy"></span><span><b>Padaria Pão Salvador</b><small>Setor alimentício</small></span></figcaption></figure>
     </div>
   </div>
 </section>

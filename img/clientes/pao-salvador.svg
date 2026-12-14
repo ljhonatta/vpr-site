@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#f6ead3"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#7a4a1e" stroke-width="3"/>
+  <circle cx="100" cy="100" r="79" fill="none" stroke="#7a4a1e" stroke-width="1"/>
+  <g fill="#c8892f" stroke="#7a4a1e" stroke-width="1.5">
+    <path d="M100 34v52" fill="none"/>
+    <ellipse cx="100" cy="40" rx="5" ry="9"/>
+    <ellipse cx="92" cy="52" rx="5" ry="9" transform="rotate(-30 92 52)"/><ellipse cx="108" cy="52" rx="5" ry="9" transform="rotate(30 108 52)"/>
+    <ellipse cx="92" cy="66" rx="5" ry="9" transform="rotate(-30 92 66)"/><ellipse cx="108" cy="66" rx="5" ry="9" transform="rotate(30 108 66)"/>
+  </g>
+  <text x="100" y="118" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="30" fill="#7a4a1e">Pão</text>
+  <text x="100" y="146" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="22" letter-spacing="2" fill="#7a4a1e">SALVADOR</text>
+  <text x="100" y="166" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" letter-spacing="4" fill="#a0672e">PADARIA</text>
+</svg>
