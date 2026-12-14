@@ -1,14 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <rect width="200" height="200" fill="#f6ead3"/>
-  <circle cx="100" cy="100" r="86" fill="none" stroke="#7a4a1e" stroke-width="3"/>
-  <circle cx="100" cy="100" r="79" fill="none" stroke="#7a4a1e" stroke-width="1"/>
-  <g fill="#c8892f" stroke="#7a4a1e" stroke-width="1.5">
-    <path d="M100 34v52" fill="none"/>
-    <ellipse cx="100" cy="40" rx="5" ry="9"/>
-    <ellipse cx="92" cy="52" rx="5" ry="9" transform="rotate(-30 92 52)"/><ellipse cx="108" cy="52" rx="5" ry="9" transform="rotate(30 108 52)"/>
-    <ellipse cx="92" cy="66" rx="5" ry="9" transform="rotate(-30 92 66)"/><ellipse cx="108" cy="66" rx="5" ry="9" transform="rotate(30 108 66)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#6b3a17"/><stop offset="1" stop-color="#3a1d09"/></radialGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#e0a54a"/></linearGradient>
+    <path id="arc" d="M36 120 A84 84 0 0 1 204 120"/>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg)"/>
+  <circle cx="120" cy="120" r="104" fill="none" stroke="#f3d9a6" stroke-width="2"/>
+  <circle cx="120" cy="120" r="97" fill="none" stroke="#f3d9a6" stroke-width=".8" stroke-dasharray="2 4"/>
+  <text font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="18" letter-spacing="9" fill="#f3d9a6"><textPath href="#arc" startOffset="50%" text-anchor="middle">PADARIA</textPath></text>
+  <!-- trigo -->
+  <g transform="translate(120 112)">
+    <path d="M0 34 C0 10 0 -10 0 -36" stroke="#f3d9a6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <g fill="url(#gr)" stroke="#8a5320" stroke-width=".8">
+      <ellipse cx="0" cy="-38" rx="5" ry="10"/>
+      <ellipse cx="-8" cy="-24" rx="5" ry="10.5" transform="rotate(-32 -8 -24)"/><ellipse cx="8" cy="-24" rx="5" ry="10.5" transform="rotate(32 8 -24)"/>
+      <ellipse cx="-8" cy="-8" rx="5" ry="10.5" transform="rotate(-32 -8 -8)"/><ellipse cx="8" cy="-8" rx="5" ry="10.5" transform="rotate(32 8 -8)"/>
+      <ellipse cx="-8" cy="8" rx="5" ry="10.5" transform="rotate(-32 -8 8)"/><ellipse cx="8" cy="8" rx="5" ry="10.5" transform="rotate(32 8 8)"/>
+    </g>
+    <path d="M-34 24 q-6-30 18-46 M34 24 q6-30 -18-46" stroke="#e0a54a" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>
   </g>
-  <text x="100" y="118" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="30" fill="#7a4a1e">Pão</text>
-  <text x="100" y="146" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="22" letter-spacing="2" fill="#7a4a1e">SALVADOR</text>
-  <text x="100" y="166" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" letter-spacing="4" fill="#a0672e">PADARIA</text>
+  <rect x="28" y="152" width="184" height="44" rx="6" fill="#f3d9a6"/>
+  <path d="M28 160 l-12 14 12 14 M212 160 l12 14 -12 14" fill="#d9b679"/>
+  <text x="120" y="182" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="18" letter-spacing="1" fill="#4a250c">PÃO SALVADOR</text>
+  <text x="120" y="219" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="12" letter-spacing="6" fill="#e0a54a">★ ★ ★</text>
 </svg>
