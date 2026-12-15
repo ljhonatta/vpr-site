@@ -134,3 +134,18 @@ img{display:block;max-width:100%}
 .sol .svc .pr{font-size:18px}
 @media (max-width:1000px){.fgrid{grid-template-columns:1fr 1fr}.plano li{grid-template-columns:1fr auto}.plano b{display:none}}
 @media (max-width:640px){.fgrid{grid-template-columns:1fr}.plano li{grid-template-columns:1fr;padding:22px}.plano .pp{text-align:left}.res{padding:24px}}
+
+/* foto da cidade + segmentos */
+.cidade-foto{position:relative;margin:56px 0 0;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:21/9;background:#05070d}
+.cidade-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.cidade-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.75))}
+.cidade-foto figcaption{position:absolute;left:22px;bottom:18px;z-index:1;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.cidade-foto.top{margin-top:44px}
+.segs{list-style:none;margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.segs li{display:flex;gap:16px;padding:24px;border:1px solid var(--line);border-radius:18px;background:#03050b;transition:border-color .3s,transform .3s}
+.segs li:hover{border-color:rgba(125,151,255,.45);transform:translateY(-3px)}
+.segs .ic{flex:none;width:44px;height:44px;padding:10px;border-radius:12px;color:var(--acc-2);background:rgba(47,91,255,.12);border:1px solid rgba(125,151,255,.25)}
+.segs h3{font:600 17px/1.25 Inter;margin-bottom:6px}
+.segs p{color:var(--mut);font-size:14.5px;line-height:1.5}
+@media (max-width:1000px){.segs{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.segs{grid-template-columns:1fr}.cidade-foto{aspect-ratio:4/3;border-radius:18px}}
